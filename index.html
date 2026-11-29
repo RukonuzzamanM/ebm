@@ -181,6 +181,57 @@ body.guest [data-a=pagePdf]{display:none!important}
 /* guest: বদলানো, প্রিন্ট ও Excel-এর সব বোতাম লুকানো */
 body.guest .tbar button,body.guest [data-a=exportXlsx],body.guest [data-a=printBranch],body.guest [data-a=printProp],body.guest [data-a=printModal],body.guest [data-a=tblPrint],body.guest [data-a=tblXlsx],body.guest [data-a=tplExport],body.guest [data-a=depTpl],body.guest [data-a=backup],body.guest [data-a=hoCopyGl],body.guest [data-a=saveBud],body.guest [data-a=applyProp],body.guest [data-a=saveBr],body.guest [data-a=hoSaveBud],body.guest [data-a=hoClearBud],body.guest [data-a=licApply],body.guest #licIn{display:none!important}
 @media print{body.guest *{display:none!important}}
+/* ---- v4.4: পাশের মেনু ---- */
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"side head" "side main" "side foot";min-height:100vh}
+#app[hidden]{display:none}
+#app>header{grid-area:head}#app>main{grid-area:main;width:100%}#app>footer{grid-area:foot}
+nav#nav{grid-area:side;grid-row:1/-1;align-self:start;height:100vh;position:sticky;top:0;flex-direction:column;gap:2px;overflow-x:hidden;overflow-y:auto;padding:14px 10px;background:linear-gradient(180deg,#071b29,#0d2d45);border:0;border-right:1px solid rgba(255,255,255,.08);box-shadow:none;z-index:40}
+nav#nav button{flex:none;text-align:left;white-space:normal;border-radius:10px;padding:9px 12px;color:#b7cbdc;display:flex;align-items:center;gap:6px}
+nav#nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav#nav button.on{background:var(--pri2);color:#fff;font-weight:600}
+[data-theme=dark] nav#nav button.on{background:#58bfdc;color:#04202c}
+nav#nav .bdg{margin-left:auto;color:#fff}
+.nbrand{color:#fff;font-weight:700;font-size:15px;padding:2px 12px 10px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:4px;line-height:1.35}
+.nbrand small{display:block;font-weight:400;font-size:11px;opacity:.65}
+.ngrp{color:#6f90aa;font-size:11px;font-weight:700;letter-spacing:.4px;padding:12px 12px 3px}
+#bMenu{display:none}
+/* ---- v4.4: ড্যাশবোর্ড ---- */
+h2.sec{font-size:15px;margin:20px 0 9px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}h2.sec:first-child{margin-top:0}
+h2.sec small{font-weight:400;color:var(--mut);font-size:12px}
+.atg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
+.card.att{border-left:5px solid var(--none);padding:13px 16px}
+.card.att .l{font-size:12.5px;color:var(--mut);margin-right:18px}.card.att .v{font-size:29px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.card.att small{color:var(--mut);display:block}
+.card.att.red{border-left-color:var(--over);background:linear-gradient(100deg,var(--overBg),var(--card) 65%)}.card.att.red .v{color:var(--over)}
+.card.att.yel{border-left-color:var(--warn);background:linear-gradient(100deg,var(--warnBg),var(--card) 65%)}.card.att.yel .v{color:var(--warnTx)}
+.card.att.grn{border-left-color:var(--ok)}.card.att.grn .v{color:var(--ok)}
+.g3k{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px}
+.g1{grid-template-columns:minmax(0,1fr)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chips .st{padding:4px 13px;font-size:13px;border:1px solid transparent}.chips .st[data-a]{cursor:pointer}.chips .st[data-a]:hover{border-color:currentColor}
+.linkline{margin-top:9px;font-size:13px;cursor:pointer;color:var(--pri)}.linkline:hover{text-decoration:underline}
+@media screen and (max-width:900px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "main" "foot"}
+ nav#nav{position:fixed;left:0;top:0;bottom:0;width:248px;height:auto;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}
+ body.menu-open nav#nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(4,12,20,.55)}
+ #bMenu{display:inline-block}
+ header .brand{flex:1 1 calc(100% - 66px);min-width:0}
+ .hdr-r,.tbar,.tabs2{flex-wrap:wrap}
+ .grid>*,.g3k>*{min-width:0}
+ .g2{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+}
+@media print{
+ body:not(.pr) #app{display:block}
+ body:not(.pr) nav#nav{position:static!important;height:auto!important;background:none!important;border:0!important;padding:4px 0!important;overflow:visible!important;transform:none!important;visibility:visible!important}
+ body:not(.pr) nav#nav .nbrand,body:not(.pr) nav#nav .ngrp,body:not(.pr) #bMenu{display:none!important}
+ body:not(.pr) nav#nav button.on{display:inline-flex!important;color:#fff!important;background:#0b5f73!important}
+}
+.propBox{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.propIn{width:92px;text-align:right;font:inherit;font-weight:700;padding:5px 8px;border:1px solid var(--pri2);border-radius:8px;background:var(--card);color:var(--tx)}
+.propIn.chg{border:2px solid var(--acc)}
+.propIn.bad{border:2px solid #cf3030}
+.propAuto{font-size:11px;color:var(--mut);white-space:nowrap}
+.propAuto[hidden]{display:none}
+.propAuto button{border:1px solid var(--bd);background:none;color:var(--pri);border-radius:6px;cursor:pointer;padding:0 6px}
 </style>
 </head>
 <body>
@@ -188,6 +239,7 @@ body.guest .tbar button,body.guest [data-a=exportXlsx],body.guest [data-a=printB
 <div id="login" hidden></div>
 <div id="app" hidden>
  <header>
+  <button class="ico" id="bMenu" data-a="menu" title="Menu">☰</button>
   <div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
    <div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div></div>
   <div class="search"><input id="q" type="text" autocomplete="off"><div id="sg" class="sugg" hidden></div></div>
@@ -247,7 +299,7 @@ const FB_SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]emu=1\b/.test(location.search);
 // ডেভেলপার কী-জেনারেটর এই (GitHub-এ প্রকাশ্য) সংস্করণ থেকে সরানো হয়েছে; নতুন লাইসেন্স কী লোকাল v3.2 থেকে বানান।
 const LIC_BOOT = "eyJhcHAiOiJFQk0iLCJuYW1lIjoiTWQuIFJ1a29udXp6YW1hbiIsImlzcyI6IjIwMjYtMTAtMjciLCJleHAiOiIyMDI3LTEwLTI3In0.a5FIEsUh3TLNTn2XWTYeDtKYTAh838fFmGMo9a6CmWZwDjdJ8xSyV4LsB6pAPs1iLZd8E4WOKIkW5M_pDIHwjA";
-const APP_VER = '4.3.2';
+const APP_VER = '4.5.0';
 const LS = 'ebm_v1', LSL = 'ebm_lic', LSS = 'ebm_seen';
 const MBN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const MEN = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -369,10 +421,10 @@ function lineChart(labels, series, o) {
   series.forEach((s, si) => {
     const col = s.color || PAL[si % PAL.length];
     const pts = s.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
-    if (pts.length > 1) g += `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+    if (pts.length > 1) g += `<polyline fill="none" stroke="${col}" stroke-width="2.5"${s.dash ? ' stroke-dasharray="7 5"' : ''} points="${pts.map(p => p.join(',')).join(' ')}"/>`;
     s.vals.forEach((v, i) => { if (v != null) g += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${col}"><title>${esc(s.name)} · ${esc(labels[i])}: ${num(v)}</title></circle>`; });
     const last = s.vals.length - 1;
-    if (s.vals[last] != null) g += `<text x="${X(last)}" y="${Y(s.vals[last]) - 8}" font-size="11" text-anchor="end" fill="${col}" font-weight="700">${num(s.vals[last])}</text>`;
+    if (!s.noLbl && s.vals[last] != null) g += `<text x="${X(last)}" y="${Y(s.vals[last]) - 8}" font-size="11" text-anchor="end" fill="${col}" font-weight="700">${num(s.vals[last])}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:290px">${g}</svg>` +
     (series.length > 1 ? `<div class="legend">${series.map((s, i) => `<span><i style="background:${s.color || PAL[i % PAL.length]}"></i>${esc(s.name)}</span>`).join('')}</div>` : '');
@@ -533,6 +585,7 @@ const repSign = '<div class="sign"><div>প্রস্তুতকারী</di
 function cloneTable(tw) {
   const t = tw.querySelector('table').cloneNode(true);
   t.querySelectorAll('input,select').forEach(i => { const s = document.createElement('span'); s.textContent = i.tagName === 'SELECT' ? (i.selectedOptions[0] || {}).textContent : i.value; i.replaceWith(s); });
+  t.querySelectorAll('.noexp').forEach(e => e.remove());
   t.querySelectorAll('[data-a]').forEach(e => e.removeAttribute('data-a'));
   t.querySelectorAll('.clk').forEach(e => e.classList.remove('clk'));
   t.setAttribute('border', '1'); t.setAttribute('cellspacing', '0'); t.setAttribute('cellpadding', '4');
@@ -674,27 +727,68 @@ function vTrend() {
 }
 
 /* ---- বাজেট সংশোধন ---- */
+// হাতে দেওয়া অঙ্ক: "প্রয়োগ" না করা পর্যন্ত ডেটায় যায় না; হিসাব বদলালে আবার স্বয়ংক্রিয়
+const PROPED = {};
+const propKey = p => S.year + '|' + p.b.code + '|' + p.c.k;
+const propCanEdit = () => ROLE === 'admin' && !VIEW;
+function propParse(t) {
+  const s = String(t).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s]/g, '');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Math.round(+s * 10000) / 10000 : null;
+}
+function propEntry(p) { const e = PROPED[propKey(p)]; return e && propCanEdit() && e.auto === p.auto && e.rev === p.x.rev ? e : null; }
+const propNum = v => num(v, Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? 4 : 2);
+const propStat = (need, free) => need <= free + 0.0001 ? '<span class="st s-ok">গ্লোবাল থেকে মেটানো সম্ভব</span>' : '<span class="st s-over">গ্লোবাল ঘাটতি ' + num(need - free) + '</span>';
+function propCell(p) {
+  if (!propCanEdit()) return `<td class="n"><b>${num(p.add)}</b></td>`;
+  const e = propEntry(p), v = e ? propParse(e.t) : p.auto, id = p.b.code + '|' + p.c.k;
+  return `<td class="n" data-v="${v == null ? '' : v}"><div class="propBox"><span class="propAuto noexp"${e ? '' : ' hidden'}>${BI('স্বয়ংক্রিয়', 'Auto')}: ${num(p.auto)} <button type="button" data-a="propReset" data-p="${id}" title="${BI('স্বয়ংক্রিয় অঙ্কে ফিরুন', 'Back to the automatic amount')}">↺</button></span><input type="text" inputmode="decimal" autocomplete="off" maxlength="12" class="propIn${e ? ' chg' : ''}${v == null ? ' bad' : ''}" data-prop="${id}" value="${esc(e ? e.t : p.auto.toFixed(2))}" aria-label="${BI('প্রস্তাবিত বাড়তি অঙ্ক', 'Proposed additional amount')}"></div></td>`;
+}
+const propFind = id => { const [code, k] = id.split('|'); return proposals().find(x => x.b.code == code && x.c.k === k); };
+function propRefresh(i, p) {
+  const e = propEntry(p), v = e ? propParse(e.t) : p.auto, td = i.closest('td');
+  i.classList.toggle('chg', !!e); i.classList.toggle('bad', v == null); td.dataset.v = v == null ? '' : v;
+  td.querySelector('.propAuto').hidden = !e;
+  const need = proposals().filter(x => x.c.k === p.c.k).reduce((s, x) => s + x.add, 0);
+  const free = (+S.glob[p.c.k] || 0) - agg(S.branches, [p.c.k]).rev;
+  const a = $(`#main [data-psum="${p.c.k}"]`), b = $(`#main [data-pst="${p.c.k}"]`);
+  if (a) a.textContent = num(need);
+  if (b) { b.innerHTML = propStat(need, free); trDom(b); }
+}
+document.addEventListener('input', ev => {
+  const i = ev.target; if (!i.dataset || !i.dataset.prop || !propCanEdit()) return;
+  const p = propFind(i.dataset.prop); if (!p) return;
+  PROPED[propKey(p)] = {t: i.value, auto: p.auto, rev: p.x.rev};
+  propRefresh(i, propFind(i.dataset.prop));
+});
+// ঘর খালি রাখলে বা স্বয়ংক্রিয় অঙ্কই লিখলে আবার স্বয়ংক্রিয়
+document.addEventListener('change', ev => {
+  const i = ev.target; if (!i.dataset || !i.dataset.prop || !propCanEdit()) return;
+  const p = propFind(i.dataset.prop); if (!p) return;
+  if (i.value.trim() === '' || propParse(i.value) === p.auto) { delete PROPED[propKey(p)]; i.value = p.auto.toFixed(2); propRefresh(i, propFind(i.dataset.prop)); }
+});
 function proposals() {
   const out = [];
   for (const o of allCells()) {
     const x = o.x;
     if (x.rev > 0 || x.sp > 0.0005) {
       const need = Math.max(x.sp, x.proj) - x.rev;
-      if (need > 0.004 && (x.st === 'over' || x.risk)) out.push({b: o.b, c: o.c, x, add: Math.ceil(need * 20 - 1e-9) / 20});
+      if (need > 0.004 && (x.st === 'over' || x.risk)) { const auto = Math.ceil(need * 20 - 1e-9) / 20; out.push({b: o.b, c: o.c, x, auto, add: auto}); }
     }
   }
-  return out.sort((a, b) => b.add - a.add);
+  out.sort((a, b) => b.auto - a.auto);
+  out.forEach(p => { const e = propEntry(p), v = e ? propParse(e.t) : null; if (v != null) p.add = v; });
+  return out;
 }
 function vRevision0() {
   const P = proposals();
   const sumBy = k => P.filter(p => p.c.k === k).reduce((s, p) => s + p.add, 0);
   let h = `<div class="note">প্রস্তাবিত বাড়তি বরাদ্দ = (এ পর্যন্ত ব্যয় ও বছরশেষ প্রজেকশনের বড়টি) − সংশোধিত বাজেট, ০.০৫ লাখে উপরের দিকে গোল করা। এটি শুধু সহায়ক হিসাব; সিদ্ধান্ত আপনার। "প্রয়োগ" চাপলে সংশোধিত বাজেট বাড়ে ও লগে লেখা হয়।</div>
    <div class="grid g2"><div class="card"><h3>খাতভিত্তিক প্রস্তাব বনাম অবরাদ্দ ব্যালেন্স</h3><div class="tw"><table data-unit="L"><tr>${th('খাত')}${th('অবরাদ্দ ব্যালেন্স', 'n')}${th('প্রস্তাবিত মোট', 'n')}${th('পরিস্থিতি')}</tr>` +
-    cats().map(c => { const free = (+S.glob[c.k] || 0) - agg(S.branches, [c.k]).rev, need = sumBy(c.k); return `<tr><td>${esc(c.bn)}</td><td class="n">${num(free)}</td><td class="n">${num(need)}</td><td>${need <= free + 0.0001 ? '<span class="st s-ok">গ্লোবাল থেকে মেটানো সম্ভব</span>' : '<span class="st s-over">গ্লোবাল ঘাটতি ' + num(need - free) + '</span>'}</td></tr>`; }).join('') + `</table></div></div>
+    cats().map(c => { const free = (+S.glob[c.k] || 0) - agg(S.branches, [c.k]).rev, need = sumBy(c.k); return `<tr><td>${esc(c.bn)}</td><td class="n">${num(free)}</td><td class="n" data-psum="${c.k}">${num(need)}</td><td data-pst="${c.k}">${propStat(need, free)}</td></tr>`; }).join('') + `</table></div></div>
    <div class="card"><h3>সংশোধনের লগ (সর্বশেষ ২০টি)</h3><div class="tw" style="max-height:260px"><table data-unit="L"><tr>${th('তারিখ')}${th('শাখা')}${th('খাত')}${th('ধরন')}${th('আগে', 'n')}${th('পরে', 'n')}${th('নোট')}</tr>` +
     (S.log.length ? S.log.slice(0, 20).map(l => { const b = S.branches.find(x => x.code == l.code); const c = catOf(l.k); return `<tr><td>${esc(l.t.slice(0, 10))}</td><td>${esc(b ? b.name : l.code)}</td><td>${esc(c ? c.bn : l.k)}</td><td>${l.f === 'rev' ? 'সংশোধিত' : 'মূল'}</td><td class="n">${num(l.old)}</td><td class="n">${num(l.nw)}</td><td>${esc(l.note || '')}</td></tr>`; }).join('') : '<tr><td colspan="7" class="mut">এখনও কোনো সংশোধন নেই</td></tr>') + `</table></div></div></div>
-   <div class="card" style="margin-top:12px"><h3>প্রস্তাবিত বাড়তি বরাদ্দের তালিকা (${P.length})</h3><div class="row"><button class="b sec" data-a="printProp">🖨 প্রিন্ট</button><button class="b sec" data-a="exportXlsx">⬇ Excel</button></div><div class="tw"><table data-unit="L"><tr>${th('শাখা')}${th('খাত')}${th('সংশোধিত', 'n')}${th('ব্যয়', 'n')}${th('প্রজেকশন', 'n')}${th('প্রস্তাবিত বাড়তি', 'n')}${th('')}</tr>` +
-    (P.length ? P.map((p, i) => `<tr><td class="clk" data-a="branch" data-p="${p.b.code}">${esc(p.b.name)}</td><td>${esc(p.c.bn)}</td><td class="n">${num(p.x.rev)}</td><td class="n">${num(p.x.sp)}</td><td class="n">${num(p.x.proj)}</td><td class="n"><b>${num(p.add)}</b></td><td><button class="b sec" data-a="applyProp" data-p="${p.b.code}|${p.c.k}|${p.add}">প্রয়োগ</button></td></tr>`).join('') : '<tr><td colspan="7" class="mut">কোনো প্রস্তাব নেই 🎉</td></tr>') + `</table></div></div>`;
+   <div class="card" style="margin-top:12px"><h3>প্রস্তাবিত বাড়তি বরাদ্দের তালিকা (${P.length})</h3><div class="row"><button class="b sec" data-a="printProp">🖨 প্রিন্ট</button><button class="b sec" data-a="exportXlsx">⬇ Excel</button></div>${propCanEdit() ? `<div class="mut" style="margin:6px 0">✏ ${BI('"প্রস্তাবিত বাড়তি" ঘরের অঙ্ক প্রয়োগের আগে বদলাতে পারেন; ↺ চাপলে স্বয়ংক্রিয় অঙ্ক ফিরবে। প্রিন্ট ও Excel-এ ঘরের অঙ্কই যাবে। প্রয়োগ না করা অঙ্ক পেজ বন্ধ বা রিলোড করলে থাকে না।', 'You can change the "Proposed addition" amount before applying; ↺ restores the automatic amount. Print and Excel use the amount in the box. Amounts not applied are lost when the page is closed or reloaded.')}</div>` : ''}<div class="tw"><table data-unit="L"><tr>${th('শাখা')}${th('খাত')}${th('সংশোধিত', 'n')}${th('ব্যয়', 'n')}${th('প্রজেকশন', 'n')}${th('প্রস্তাবিত বাড়তি', 'n')}${th('')}</tr>` +
+    (P.length ? P.map((p, i) => `<tr><td class="clk" data-a="branch" data-p="${p.b.code}">${esc(p.b.name)}</td><td>${esc(p.c.bn)}</td><td class="n">${num(p.x.rev)}</td><td class="n">${num(p.x.sp)}</td><td class="n">${num(p.x.proj)}</td>${propCell(p)}<td><button class="b sec" data-a="applyProp" data-p="${p.b.code}|${p.c.k}">প্রয়োগ</button></td></tr>`).join('') : '<tr><td colspan="7" class="mut">কোনো প্রস্তাব নেই 🎉</td></tr>') + `</table></div></div>`;
   return h;
 }
 
@@ -706,10 +800,11 @@ function vPL0() {
   const dv = divs().map(d => { const l = rows.filter(r => r.b.div === d); const e = l.reduce((s, r) => s + r.e, 0), dep = l.reduce((s, r) => s + r.dep, 0), pl = l.reduce((s, r) => s + r.pl, 0); return {d, n: l.length, e, dep, pl, ratio: dep > 0 ? e / dep * 100 : 0}; });
   const T = rows.reduce((t, r) => ({e: t.e + r.e, dep: t.dep + r.dep, pl: t.pl + r.pl}), {e: 0, dep: 0, pl: 0});
   return `<div class="note">আপ্যায়ন ব্যয়কে ডিপোজিটের শতাংশ হিসেবে দেখানো হয়েছে (দুটিই লাখ টাকায়)। ডিপোজিট ও লাভ/ক্ষতির সংখ্যা মূল Excel ফাইল থেকে নেওয়া; হালনাগাদ করতে "ইমপোর্ট" ট্যাবে বাজেট টেমপ্লেটে ডিপোজিট কলাম ব্যবহার করুন।</div>
-   <div class="grid g2"><div class="card"><h3>বিভাগভিত্তিক</h3><div class="tw"><table data-unit="M1"><tr>${th('বিভাগ')}${th('শাখা', 'n')}${th('আপ্যায়ন ব্যয়', 'n')}${th('ডিপোজিট (কোটি)', 'n')}${th('আপ্যায়ন/ডিপোজিট', 'n')}${th('লাভ/ক্ষতি (কোটি)', 'n')}</tr>` +
+   <div class="grid g1"><div class="card"><h3>বিভাগভিত্তিক</h3><div class="tw"><table data-unit="M1"><tr>${th('বিভাগ')}${th('শাখা', 'n')}${th('আপ্যায়ন ব্যয়', 'n')}${th('ডিপোজিট (কোটি)', 'n')}${th('আপ্যায়ন/ডিপোজিট', 'n')}${th('লাভ/ক্ষতি (কোটি)', 'n')}</tr>` +
     dv.map(r => `<tr><td>${esc(dn(r.d))}</td><td class="n">${r.n}</td><td class="n">${num(r.e)}</td><td class="n">${num(r.dep / 100)}</td><td class="n">${num(r.ratio, 3)}%</td><td class="n ${r.pl < 0 ? 'neg' : 'pos'}">${num(r.pl / 100)}</td></tr>`).join('') +
     `<tr style="font-weight:700"><td>মোট</td><td class="n">${rows.length}</td><td class="n">${num(T.e)}</td><td class="n">${num(T.dep / 100)}</td><td class="n">${num(T.dep ? T.e / T.dep * 100 : 0, 3)}%</td><td class="n ${T.pl < 0 ? 'neg' : 'pos'}">${num(T.pl / 100)}</td></tr></table></div></div>
-   <div class="card"><h3>ক্রম</h3><div class="tabs2">${[['ratio', 'আপ্যায়ন/ডিপোজিট বেশি'], ['dep', 'ডিপোজিট বেশি'], ['pl', 'ক্ষতি বেশি'], ['code', 'কোড']].map(([k, t]) => `<button class="${UI.plSort === k ? 'on' : ''}" data-a="plSort" data-p="${k}">${t}</button>`).join('')}</div><div class="mut" style="font-size:12px">সংখ্যা: লাভ/ক্ষতি = অপারেটিং লাভ − অপারেটিং ক্ষতি (লাখ টাকা)</div></div></div>
+   </div>
+   <div class="mut" style="font-size:12px;margin-top:12px">সংখ্যা: লাভ/ক্ষতি = অপারেটিং লাভ − অপারেটিং ক্ষতি (লাখ টাকা)</div>
    <div class="tw" style="margin-top:12px"><table data-unit="M1"><tr>${th('কোড')}${th('শাখা')}${th('বিভাগ')}${th('ডিপোজিট (কোটি)', 'n')}${th(esc(ent ? ent.bn : 'আপ্যায়ন') + ' ব্যয়', 'n')}${th('ব্যয়/ডিপোজিট', 'n')}${th('লাভ/ক্ষতি (লাখ)', 'n')}</tr>` +
     rows.map(r => `<tr class="clk" data-a="branch" data-p="${r.b.code}"><td>${r.b.code}</td><td>${esc(r.b.name)}</td><td>${esc(dn(r.b.div))}</td><td class="n">${num(r.dep / 100)}</td><td class="n">${num(r.e)}</td><td class="n">${num(r.ratio, 3)}%</td><td class="n ${r.pl < 0 ? 'neg' : 'pos'}">${num(r.pl)}</td></tr>`).join('') + `</table></div>`;
 }
@@ -1002,9 +1097,24 @@ const ACT = {
     S.log = S.log.slice(0, 3000); save(); render(); openBranch(b.code); toast(n ? n + 'টি পরিবর্তন সংরক্ষিত' : 'কোনো পরিবর্তন নেই');
   },
   applyProp: p => {
-    const [code, k, add] = p.split('|'); const b = S.branches.find(x => x.code == code), cur = b.bud[k];
-    if (!cf(`${b.name} / ${catOf(k).bn}: সংশোধিত বাজেট ${num(cur[1])} → ${num(cur[1] + +add)} করবেন?`)) return;
-    S.log.unshift({t: new Date().toISOString(), code: b.code, k, f: 'rev', old: cur[1], nw: +(cur[1] + +add).toFixed(4), note: 'প্রস্তাব অনুযায়ী'}); cur[1] = +(cur[1] + +add).toFixed(4); save(); render(); toast('সংশোধিত বাজেট বাড়ানো হয়েছে');
+    const pr = propFind(p); if (!pr) return render();
+    const inp = $(`#main .propIn[data-prop="${p}"]`);
+    const add = inp ? propParse(inp.value) : pr.auto;
+    if (add == null || add <= 0) { toast(BI('শূন্যের চেয়ে বড় একটি অঙ্ক লিখুন', 'Enter an amount greater than zero')); if (inp) inp.focus(); return; }
+    const b = pr.b, k = pr.c.k, cur = b.bud[k] || [0, 0], nw = +(cur[1] + add).toFixed(4), manual = Math.abs(add - pr.auto) > 0.00001, short = pr.x.sp > nw + 0.00005;
+    const msg = BI(`${b.name} / ${pr.c.bn}\nবাড়তি বরাদ্দ: ${propNum(add)} লাখ${manual ? ' (হাতে দেওয়া; স্বয়ংক্রিয় ' + num(pr.auto) + ')' : ''}${short ? '\n⚠ এরপরও ব্যয় (' + num(pr.x.sp) + ') বাজেটের চেয়ে বেশি থাকবে' : ''}\nসংশোধিত বাজেট ${propNum(cur[1])} → ${propNum(nw)} করবেন?`,
+      `${b.name} / ${pr.c.en}\nAddition: ${propNum(add)} lakh${manual ? ' (manual; automatic was ' + num(pr.auto) + ')' : ''}${short ? '\n⚠ Spending (' + num(pr.x.sp) + ') will still exceed the budget' : ''}\nChange revised budget ${propNum(cur[1])} → ${propNum(nw)}?`);
+    if (!cf(msg)) return;
+    S.log.unshift({t: new Date().toISOString(), code: b.code, k, f: 'rev', old: cur[1], nw, note: manual ? `হাতে দেওয়া অঙ্ক (প্রস্তাব ছিল ${pr.auto.toFixed(2)})` : 'প্রস্তাব অনুযায়ী'});
+    cur[1] = nw; b.bud[k] = cur; delete PROPED[propKey(pr)];
+    const tw = inp && inp.closest('.tw'), top = tw ? tw.scrollTop : 0, y = window.scrollY;
+    save(); render();
+    const ni = $('#main .propIn'); if (ni) ni.closest('.tw').scrollTop = top; window.scrollTo(0, y);
+    toast('সংশোধিত বাজেট বাড়ানো হয়েছে');
+  },
+  propReset: p => {
+    const pr = propFind(p), i = $(`#main .propIn[data-prop="${p}"]`); if (!pr || !i) return;
+    delete PROPED[propKey(pr)]; i.value = pr.auto.toFixed(2); propRefresh(i, propFind(p));
   },
   impApply: () => impApply(), impClear: () => { IMP = {}; render(); },
   tplExport: () => tplExport(), backup: () => saveBackup(),
@@ -1065,7 +1175,10 @@ function render() {
   $('#asof').textContent = lastKey() ? 'ডেটা: জানুয়ারি–' + lbl(lastKey()) + ' পর্যন্ত' : S.year + ' · ডেটা নেই';
   $('#yrBox').innerHTML = yrSel();
   if (VIEW && UI.tab === 'im') UI.tab = 'dash';
-  $('#nav').innerHTML = TABS.concat(ROLE === 'admin' ? [['us', '👥 ব্যবহারকারী']] : []).filter(([k]) => !(VIEW && k === 'im') && !(ROLE !== 'admin' && GUEST_HIDE_TABS.includes(k))).map(([k, t]) => `<button class="${UI.tab === k ? 'on' : ''}" data-a="tab" data-p="${k}">${t}${k === 'al' && nAl ? `<span class="bdg">${nAl}</span>` : ''}</button>`).join('');
+  const tabs = TABS.concat(ROLE === 'admin' ? [['us', '👥 ব্যবহারকারী']] : []).filter(([k]) => !(VIEW && k === 'im') && !(ROLE !== 'admin' && GUEST_HIDE_TABS.includes(k)));
+  const tabBtn = ([k, t]) => `<button class="${UI.tab === k ? 'on' : ''}" data-a="tab" data-p="${k}"${UI.tab === k ? ' aria-current="page"' : ''}><span>${t}</span>${k === 'al' && nAl ? `<span class="bdg">${nAl}</span>` : ''}</button>`;
+  $('#nav').innerHTML = `<div class="nbrand">BASIC Bank PLC<small>${BI('ব্যয়-বাজেট ম্যানেজার', 'Expenditure-Budget')} · v${APP_VER}</small></div>` +
+    NAV_GROUPS.map(([bn, en, ks]) => { const l = ks.map(k => tabs.find(t => t[0] === k)).filter(Boolean); return l.length ? `<div class="ngrp">${BI(bn, en)}</div>` + l.map(tabBtn).join('') : ''; }).join('');
   const V = {dash: vDash, hm: vHeat, br: vBranches, ho: vHO, al: vAlerts, tr: vTrend, rv: vRevision, pl: vPL, im: vImport, st: vSettings, ab: () => vAbout() + pwCard(), us: vUsers};
   if (ROLE !== 'admin' && (GUEST_HIDE_TABS.includes(UI.tab) || UI.tab === 'us')) UI.tab = 'dash';
   $('#main').innerHTML = (VIEW ? `<div class="note er" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">📁 আপনি ${VIEW.year} সালের আর্কাইভ দেখছেন। শুধু দেখা, প্রিন্ট ও Excel নামানো যাবে; কিছু বদলানো যাবে না। <button class="b sec" data-a="liveYear">চলতি বছরে (${VIEW.live.year}) ফিরুন</button></div>` : '') + V[UI.tab]();
@@ -1081,38 +1194,77 @@ function render() {
 }
 
 /* ---- ড্যাশবোর্ড (ক্লিকযোগ্য কার্ড) ---- */
+const enTag = c => LANG === 'bn' ? `<small class="mut">${esc(c.en)}</small>` : '';
+const excessOf = o => o.x.sp - o.x.rev;
+const noBudget = o => o.x.rev <= 0.00001;
+// গ্লোবাল বাজেট দেওয়া আছে এমন যেসব খাতে শাখায় বরাদ্দ তার চেয়ে বেশি
+function overAlloc() {
+  return cats().map(c => { const g = +S.glob[c.k] || 0; return {c, g, v: agg(S.branches, [c.k]).rev - g}; }).filter(x => x.g > 0 && x.v > 0.00001);
+}
 function vDash() {
   const key = lastKey();
   if (!key) return '<div class="note">এখনও কোনো ব্যয়ের ডেটা নেই। "ইমপোর্ট" ট্যাবে Trial Balance দিন।</div>';
   const ks = allKs(), a = agg(S.branches, ks), m = mElapsed(), pace = m / 12 * 100;
+  const cells = allCells(), overL = cells.filter(o => o.x.st === 'over'), riskL = cells.filter(o => o.x.risk);
+  const withB = overL.filter(o => !noBudget(o)).sort((x, y) => excessOf(y) - excessOf(x)), noB = overL.filter(noBudget);
+  const sum = (l, f) => l.reduce((s, o) => s + f(o), 0);
+  const oa = overAlloc(), hasGlob = cats().some(c => (+S.glob[c.k] || 0) > 0);
+  const pr = plRows(), pt = plSum(pr), hasPl = pr.some(r => r.st !== 'z');
+  const sec = (t, s) => `<h2 class="sec">${t}${s ? `<small>${s}</small>` : ''}</h2>`;
+  const att = (cls, l, v, s, act, p) => `<div class="card cc att ${cls}" data-a="${act}"${p ? ` data-p="${p}"` : ''}><div class="l">${l}</div><div class="v">${v}</div><small>${s}</small></div>`;
+  const L = BI('লাখ', 'lakh');
+
+  // ১. আজকের নজর
+  let h = sec(BI('🔔 আজকের নজর', '🔔 Needs attention'), BI('কার্ডে ক্লিক করলে বিস্তারিত দেখা যাবে।', 'Click a card for details.')) + `<div class="atg">` +
+    att(a.over ? 'red' : 'grn', BI('সীমা ছাড়ানো শাখা-খাত', 'Branch-heads over limit'), a.over,
+      BI(`অতিরিক্ত ব্যয় ${num(sum(overL, excessOf))} লাখ`, `Excess spend ${num(sum(overL, excessOf))} lakh`) + (noB.length ? `<br>${BI(`এর মধ্যে বাজেটহীন ${noB.length}টি`, `${noB.length} of these have no budget`)}` : ''), 'kpi', 'over') +
+    att(a.risk ? 'yel' : 'grn', BI('বছরশেষে ছাড়াতে পারে', 'May exceed by year-end'), a.risk,
+      BI(`সম্ভাব্য অতিরিক্ত ${num(sum(riskL, o => o.x.proj - o.x.rev))} লাখ`, `Possible excess ${num(sum(riskL, o => o.x.proj - o.x.rev))} lakh`), 'kpi', 'risk') +
+    att(!hasGlob ? '' : oa.length ? 'red' : 'grn', BI('গ্লোবালের চেয়ে বেশি বরাদ্দের খাত', 'Heads allocated above global'), hasGlob ? oa.length : '—',
+      !hasGlob ? BI('গ্লোবাল বাজেট দেওয়া হয়নি', 'Global budget not entered') : oa.length ? BI(`মোট অতিরিক্ত বরাদ্দ ${num(sum(oa, x => x.v))} লাখ`, `Total over-allocation ${num(sum(oa, x => x.v))} lakh`) : BI('সব খাত গ্লোবালের ভেতরে', 'All heads within global'), 'kpi', 'rev') +
+    att(!hasPl ? '' : pt.nl ? 'red' : 'grn', BI('ক্ষতিতে থাকা শাখা', 'Branches in loss'), hasPl ? pt.nl : '—',
+      hasPl ? BI(`মোট ক্ষতি ${crore(-pt.loss)} কোটি`, `Total loss ${crore(-pt.loss)} crore`) : BI('লাভ/ক্ষতির ডেটা নেই', 'No profit/loss data'), 'plc') + `</div>`;
+
+  // ২. বাজেটের সারাংশ
   const kpi = (cls, ic, l, v, s, w) => `<div class="card kpi cc ${cls}" data-a="kpi" data-p="${w}"><div class="ib">${ic}</div><div class="l">${l}</div><div class="v">${v}</div><small>${s || ''}</small></div>`;
-  let h = `<div class="grid g5">
+  h += `<div class="g3k">
    ${kpi('', '💼', 'মোট সংশোধিত বাজেট', num(a.rev), `মূল ${num(a.bud)} · বাড়তি ${num(a.rev - a.bud)}`, 'rev')}
    ${kpi('', '🧾', 'মোট ব্যয় (জানুয়ারি–' + MBN[m - 1] + ')', num(a.sp), `সংশোধিত বাজেটের ${pc(a.pct)}`, 'sp')}
-   ${kpi('grn', '💰', 'অবশিষ্ট বাজেট', num(a.bal), `সময় ${pc(pace)} · ব্যবহার ${pc(a.pct)}`, 'bal')}
-   ${kpi(a.over ? 'red' : 'grn', '🚨', 'সীমা ছাড়ানো শাখা-খাত', a.over, 'সংশোধিত বাজেট অতিক্রম', 'over')}
-   ${kpi(a.risk ? 'yel' : 'grn', '⏳', 'বছরশেষে ছাড়াতে পারে', a.risk, 'বর্তমান হারে চললে', 'risk')}
-  </div><div class="mut" style="font-size:12px;margin:6px 2px">কার্ডে ক্লিক করলে বিস্তারিত দেখা যাবে।</div>`;
-  h += plCard() + tgCard() + bankCard();
-  h += `<div class="grid g3" style="margin-top:6px">` + cats().map(c => {
+   ${kpi(a.bal < 0 ? 'red' : 'grn', '💰', 'অবশিষ্ট বাজেট', num(a.bal), `সময় ${pc(pace)} · ব্যবহার ${pc(a.pct)}`, 'bal')}
+  </div>`;
+
+  // ৩. ব্যয়ের গতি ও সবচেয়ে বড় অতিরিক্ত ব্যয়
+  const keys = snapKeys(), cum = monthSeries(null, 'all', S.branches), labels = keys.map(mshort);
+  const paceVals = keys.map(k => a.rev * parseInt(k.slice(5), 10) / 12), gap = a.sp - a.rev * m / 12;
+  h += sec(BI('📈 ব্যয়ের গতি ও বড় ব্যতিক্রম', '📈 Spending pace and biggest exceptions'), BI('অঙ্ক: লাখ টাকায়', 'Figures in lakh Taka')) +
+    `<div class="grid g1"><div class="card cc" data-a="kpi" data-p="sp"><h3>${BI('সঞ্চিত ব্যয় বনাম সময় অনুপাতে বাজেট', 'Cumulative spend vs time-proportionate budget')}</h3>${lineChart(labels, [{name: BI('সঞ্চিত ব্যয়', 'Cumulative spend'), vals: cum}, {name: BI('সময় অনুপাতে বাজেট', 'Time-proportionate budget'), vals: paceVals, color: '#c98a12', dash: true, noLbl: true}], {limit: a.rev, limitLbl: BI('সংশোধিত বাজেট', 'Revised budget')})}
+     <div style="font-size:13px" class="${gap > 0.005 ? 'neg' : 'pos'}">${gap > 0.005 ? BI(`সময় অনুপাতে বাজেটের চেয়ে ${num(gap)} লাখ বেশি ব্যয়`, `${num(gap)} lakh above the time-proportionate budget`) : BI(`সময় অনুপাতে বাজেটের চেয়ে ${num(-gap)} লাখ কম ব্যয়`, `${num(-gap)} lakh below the time-proportionate budget`)}</div></div>
+   <div class="card"><h3>${BI('অতিরিক্ত ব্যয়ের শীর্ষ ১০টি শাখা-খাত', 'Top 10 branch-heads by excess amount')}</h3>` +
+    (withB.length ? dt('L', [['শাখা'], ['খাত'], ['বাজেট', 'n'], ['ব্যয়', 'n'], [BI('অতিরিক্ত', 'Excess'), 'n'], ['%', 'n']], withB.slice(0, 10).map(o => ({a: 'branch', p: o.b.code, c: [esc(o.b.name), esc(o.c.bn), num(o.x.rev), num(o.x.sp), `<b class="neg">${num(excessOf(o))}</b>`, pc(o.x.pct)]})), 300)
+      : `<div class="mut">${BI('বাজেটযুক্ত কোনো খাতে অতিরিক্ত ব্যয় নেই 🎉', 'No budgeted head is over its limit 🎉')}</div>`) +
+    (noB.length ? `<div class="linkline" data-a="kpi" data-p="nobud">⚠ ${BI(`বাজেট নেই অথচ ব্যয় আছে: ${noB.length}টি শাখা-খাত, মোট ${num(sum(noB, o => o.x.sp))} লাখ — তালিকা দেখুন ›`, `Spend without budget: ${noB.length} branch-heads, ${num(sum(noB, o => o.x.sp))} lakh in total — view list ›`)}</div>` : '') + `</div></div>`;
+
+  // ৪. খাতভিত্তিক
+  const cnt = st => cells.filter(o => o.x.st === st).length;
+  const chip = (st, label, n, go) => `<span class="st s-${st}"${go ? ` data-a="alSt" data-p="${go}"` : ''}>${label} <b>${n}</b></span>`;
+  h += sec(BI('🧾 খাতভিত্তিক অবস্থা', '🧾 Position by head'), BI(`সতর্কতার নিয়ম: ব্যবহার ${S.warn}%+ হলে সতর্কতা, ৯০%+ আলাদা রঙ, বাজেট ছাড়ালে "সীমা ছাড়িয়েছে" — সময়ের অনুপাত থেকে স্বতন্ত্র।`, `Status rule: warning at ${S.warn}%+ used, separate colour at 90%+, "over limit" when spend exceeds budget — independent of time elapsed.`)) +
+    `<div class="chips">${chip('over', BI('সীমা ছাড়িয়েছে', 'Over limit'), cnt('over'), 'over')}${chip('crit', BI('৯০%+ ব্যবহৃত', '90%+ used'), cnt('crit'), 'crit')}${chip('warn', BI('সতর্কতা', 'Warning'), cnt('warn'), 'warn')}${chip('ok', BI('নিরাপদ', 'Safe'), cnt('ok'))}</div>`;
+  h += `<div class="grid g3">` + cats().map(c => {
     const t = agg(S.branches, [c.k]), st = totalStatus(t);
-    return `<div class="card cc" data-a="cat" data-p="${c.k}"><h3>${esc(c.bn)} <small class="mut">${esc(c.en)}</small></h3>
+    return `<div class="card cc" data-a="cat" data-p="${c.k}"><h3>${esc(c.bn)} ${enTag(c)}</h3>
      ${bar(t.pct, st, true)}
      <div style="display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:13px"><span>ব্যয় <b>${num(t.sp)}</b></span><span>বাজেট ${num(t.rev)}</span><span class="${t.bal < 0 ? 'neg' : 'pos'}">অবশিষ্ট ${num(t.bal)}</span></div>
      <div style="margin-top:6px">${stChip(st)} <span class="mut">${pc(t.pct)} ব্যবহৃত</span>${t.over ? ` · <span class="neg">${t.over}টি শাখা ছাড়িয়েছে</span>` : ''}${t.risk ? ` · <span class="warn-t">${t.risk}টি ঝুঁকিতে</span>` : ''}</div></div>`;
   }).join('') + `</div><div class="mut" style="font-size:12px;margin:6px 2px">বারের ছোট ত্রিকোণ-দাগ = বছরের যতটা সময় চলে গেছে (${pc(pace)})। বার তা ছাড়িয়ে গেলে ব্যয় সময়ের চেয়ে দ্রুত হচ্ছে।</div>`;
-  h += `<div class="grid g2" style="margin-top:12px"><div class="card"><h3>গ্লোবাল বাজেট বনাম শাখায় বরাদ্দ</h3><div class="tw"><table data-unit="L"><tr>${th('খাত')}${th('গ্লোবাল', 'n')}${th('শাখায় বরাদ্দ (সংশোধিত)', 'n')}${th('অবরাদ্দ ব্যালেন্স', 'n')}</tr>` +
-    cats().map(c => { const g = +S.glob[c.k] || 0, t = agg(S.branches, [c.k]); return `<tr class="clk" data-a="cat" data-p="${c.k}"><td>${esc(c.bn)}</td><td class="n">${num(g)}</td><td class="n">${num(t.rev)}</td><td class="n ${g - t.rev < 0 ? 'neg' : ''}">${num(g - t.rev)}</td></tr>`; }).join('') +
+  // ৫. লক্ষ্য, লাভ/ক্ষতি, ব্যাংকের মোট
+  h += sec(BI('🎯 লক্ষ্য, লাভ/ক্ষতি ও ব্যাংকের মোট', '🎯 Targets, profit/loss and bank total')) + tgCard() + plCard() + bankCard();
+  h += sec(BI('🏢 বরাদ্দ ও বিভাগ', '🏢 Allocation and divisions'));
+  h += `<div class="grid g1"><div class="card"><h3>গ্লোবাল বাজেট বনাম শাখায় বরাদ্দ</h3><div class="tw"><table data-unit="L"><tr>${th('খাত')}${th('গ্লোবাল', 'n')}${th('শাখায় বরাদ্দ (সংশোধিত)', 'n')}${th(BI('অবরাদ্দ (+) / অতিরিক্ত (−)', 'Unallocated (+) / over (−)'), 'n')}</tr>` +
+    cats().map(c => { const g = +S.glob[c.k] || 0, t = agg(S.branches, [c.k]); return `<tr class="clk" data-a="cat" data-p="${c.k}"><td>${esc(c.bn)}</td><td class="n">${num(g)}</td><td class="n">${num(t.rev)}</td><td class="n ${g - t.rev < 0 ? 'neg' : ''}">${num(g - t.rev)}${g > 0 && t.rev - g > 0.00001 ? ` <span class="st s-over">${BI('অতিরিক্ত বরাদ্দ', 'Over-allocated')}</span>` : ''}</td></tr>`; }).join('') +
     `</table></div></div>`;
   h += `<div class="card"><h3>বিভাগ অনুযায়ী</h3><div class="tw"><table data-unit="L"><tr>${th('বিভাগ')}${th('শাখা', 'n')}${th('বাজেট', 'n')}${th('ব্যয়', 'n')}${th('অবশিষ্ট', 'n')}${th('ব্যবহার')}${th('ছাড়িয়েছে', 'n')}</tr>` +
     divs().map(d => { const l = S.branches.filter(b => b.div === d), t = agg(l, ks), st = totalStatus(t);
       return `<tr class="clk" data-a="div" data-p="${esc(d)}"><td>${esc(dn(d))}</td><td class="n">${l.length}</td><td class="n">${num(t.rev)}</td><td class="n">${num(t.sp)}</td><td class="n ${t.bal < 0 ? 'neg' : ''}">${num(t.bal)}</td><td style="min-width:130px">${bar(t.pct, st, true)}<small>${pc(t.pct)}</small></td><td class="n ${t.over ? 'neg' : ''}">${t.over}</td></tr>`; }).join('') +
-    `</table></div></div></div>`;
-  const cum = monthSeries(null, 'all', S.branches), labels = snapKeys().map(mshort);
-  const top = alertList().slice(0, 10);
-  h += `<div class="grid g2" style="margin-top:12px"><div class="card cc" data-a="kpi" data-p="sp"><h3>মোট ব্যয়ের ধারা (সঞ্চিত) বনাম মোট সংশোধিত বাজেট</h3>${lineChart(labels, [{name: 'সঞ্চিত ব্যয়', vals: cum}], {limit: a.rev})}</div>
-   <div class="card"><h3>সবচেয়ে ঝুঁকিতে ১০টি শাখা-খাত</h3><div class="tw" style="max-height:300px"><table data-unit="L"><tr>${th('শাখা')}${th('খাত')}${th('বাজেট', 'n')}${th('ব্যয়', 'n')}${th('%', 'n')}${th('অবস্থা')}</tr>` +
-    (top.length ? top.map(o => `<tr class="clk" data-a="branch" data-p="${o.b.code}"><td>${esc(o.b.name)}</td><td>${esc(o.c.bn)}</td><td class="n">${num(o.x.rev)}</td><td class="n">${num(o.x.sp)}</td><td class="n">${pc(o.x.pct)}</td><td>${stChip(o.x.st === 'ok' ? 'warn' : o.x.st)}</td></tr>`).join('') : '<tr><td colspan="6" class="mut">কোনো সতর্কতা নেই 🎉</td></tr>') +
     `</table></div></div></div>`;
   return h;
 }
@@ -1175,6 +1327,10 @@ function openKpi(w) {
     h = mHead('সীমা ছাড়ানো শাখা-খাত') + `<div class="grid g5">${kmini('মোট', l.length, '', 'red')}${kmini('মোট অতিরিক্ত ব্যয়', num(l.reduce((s, o) => s + Math.max(0, o.x.sp - o.x.rev), 0)))}</div>
       <div class="card" style="margin-top:12px"><h3>খাত অনুযায়ী গণনা</h3>${dt('-', [['খাত'], ['ছাড়ানো শাখা', 'n']], cats().map(c => ({a: 'cat', p: c.k, c: [esc(c.bn), l.filter(o => o.c.k === c.k).length]})))}</div>
       <div class="card" style="margin-top:12px"><h3>তালিকা (অতিরিক্তের পরিমাণ অনুযায়ী)</h3>${dt('L', [['শাখা'], ['বিভাগ'], ['খাত'], ['সংশোধিত', 'n'], ['ব্যয়', 'n'], ['অতিরিক্ত', 'n'], ['%', 'n']], l.map(o => ({a: 'branch', p: o.b.code, c: [esc(o.b.name), esc(dn(o.b.div)), esc(o.c.bn), num(o.x.rev), num(o.x.sp), `<span class="neg">${num(o.x.sp - o.x.rev)}</span>`, pc(o.x.pct)]})), 420)}</div>`;
+  } else if (w === 'nobud') {
+    const l = alertList().filter(o => o.x.st === 'over' && noBudget(o)).sort((x, y) => y.x.sp - x.x.sp);
+    h = mHead(BI('বাজেট নেই অথচ ব্যয় আছে', 'Spend without budget')) + `<div class="grid g5">${kmini(BI('শাখা-খাত', 'Branch-heads'), l.length, '', 'red')}${kmini(BI('মোট ব্যয় (লাখ)', 'Total spend (lakh)'), num(l.reduce((s, o) => s + o.x.sp, 0)))}</div>
+      <div class="card" style="margin-top:12px"><h3>${BI('তালিকা (ব্যয়ের পরিমাণ অনুযায়ী)', 'List (by amount spent)')}</h3>${dt('L', [['শাখা'], ['বিভাগ'], ['খাত'], ['ব্যয়', 'n']], l.map(o => ({a: 'branch', p: o.b.code, c: [esc(o.b.name), esc(dn(o.b.div)), esc(o.c.bn), num(o.x.sp)]})), 420)}</div>`;
   } else if (w === 'risk') {
     const l = allCells().filter(o => o.x.risk).sort((x, y) => (y.x.proj - y.x.rev) - (x.x.proj - x.x.rev));
     h = mHead('বছরশেষে ছাড়াতে পারে — বিস্তারিত') + `<div class="note">বর্তমান গড় হারে চললে বছরশেষে সংশোধিত বাজেটের ৫%-এর বেশি ছাড়াবে, কিন্তু এখনও সীমার ভেতরে। মৌসুমি খরচ ধরা নেই।</div><div class="grid g5">${kmini('মোট', l.length, '', 'yel')}${kmini('সম্ভাব্য মোট অতিরিক্ত', num(l.reduce((s, o) => s + (o.x.proj - o.x.rev), 0)))}</div>
@@ -1186,7 +1342,7 @@ function openKpi(w) {
 function openCat(k) {
   const c = catOf(k); if (!c) return;
   const t = agg(S.branches, [k]), g = +S.glob[k] || 0;
-  modal(mHead(esc(c.bn) + ' <small class="mut">' + esc(c.en) + '</small>') + `<div class="grid g5">${kmini('সংশোধিত বাজেট', num(t.rev), 'মূল ' + num(t.bud))}${kmini('ব্যয়', num(t.sp), pc(t.pct) + ' ব্যবহৃত')}${kmini('অবশিষ্ট', balCell(t.bal), '', t.bal < 0 ? 'red' : 'grn')}${kmini('গ্লোবাল বাজেট', num(g), 'অবরাদ্দ ' + num(g - t.rev))}${kmini('সীমা ছাড়ানো', t.over, t.risk + 'টি ঝুঁকিতে', t.over ? 'red' : 'grn')}</div>` +
+  modal(mHead(esc(c.bn) + ' ' + enTag(c)) + `<div class="grid g5">${kmini('সংশোধিত বাজেট', num(t.rev), 'মূল ' + num(t.bud))}${kmini('ব্যয়', num(t.sp), pc(t.pct) + ' ব্যবহৃত')}${kmini('অবশিষ্ট', balCell(t.bal), '', t.bal < 0 ? 'red' : 'grn')}${kmini('গ্লোবাল বাজেট', num(g), 'অবরাদ্দ ' + num(g - t.rev))}${kmini('সীমা ছাড়ানো', t.over, t.risk + 'টি ঝুঁকিতে', t.over ? 'red' : 'grn')}</div>` +
     trendCard([k], S.branches, t.rev) +
     `<div class="card"><h3>বিভাগ অনুযায়ী</h3>${dt(divHeads, divRows([k]))}</div>
      <div class="card" style="margin-top:12px"><h3>শাখাওয়ারি (ব্যবহারের হার অনুযায়ী)</h3>${dt('L', [['কোড'], ['শাখা'], ['বিভাগ'], ['সংশোধিত', 'n'], ['ব্যয়', 'n'], ['অবশিষ্ট', 'n'], ['ব্যবহার'], ['প্রজেকশন', 'n'], ['অবস্থা']],
@@ -1507,7 +1663,7 @@ const plAsLabel = () => S.plAsOf ? 'জানুয়ারি–' + lbl(S.plAs
 function plCard() {
   const rows = plRows(), t = plSum(rows), n = rows.length || 1;
   const worst = rows.slice().sort((a, b) => a.pl - b.pl)[0];
-  return `<div class="card cc" data-a="plc" style="margin-top:12px"><h3>📈 লাভ/ক্ষতির অবস্থা <small class="mut">অপারেটিং · ${plAsLabel()}</small></h3>
+  return `<div class="card cc" data-a="plc" style="margin-top:12px"><h3>${BI('📈 শাখাগুলোর লাভ/ক্ষতি', '📈 Branch profit / loss')} <small class="mut">${BI('শুধু শাখা · অপারেটিং', 'branches only · operating')} · ${plAsLabel()}</small></h3>
    <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end">
     <div><div class="mut" style="font-size:12px">লাভজনক শাখা</div><div style="font-size:30px;font-weight:700;color:var(--ok)">${t.np}</div><small class="pos">মোট লাভ ${crore(t.prof)} কোটি</small></div>
     <div><div class="mut" style="font-size:12px">ক্ষতিতে থাকা শাখা</div><div style="font-size:30px;font-weight:700;color:var(--over)">${t.nl}</div><small class="neg">মোট ক্ষতি ${crore(-t.loss)} কোটি</small></div>
@@ -1793,7 +1949,7 @@ function tgHint(kind, t, a, s, mo) {
 function tgRow(label, kind, t, a, mo) {
   const s = tgState(kind, t, a, mo);
   if (s.none) return `<div class="tgr"><div class="tgh"><b>${label}</b><span class="st s-none">লক্ষ্য নেই</span></div><div class="tgs">অর্জন ${sg(a)} কোটি</div></div>`;
-  const chip = s.loss ? (s.st === 'over' ? 'সীমা ছাড়িয়েছে' : 'সীমার মধ্যে') : pc(s.pct);
+  const chip = s.loss ? (s.st === 'over' ? BI('লক্ষ্যের চেয়ে বেশি ক্ষতি', 'Loss above target') : 'সীমার মধ্যে') : pc(s.pct);
   return `<div class="tgr"><div class="tgh"><b>${label}</b><span class="st s-${s.st}">${chip}</span></div>${tgBar(s.pct, s.st, mo)}
    <div class="tgs">লক্ষ্য <b>${sg(t)}</b> · অর্জন <b>${sg(a)}</b> কোটি</div><div class="tgs">${tgHint(kind, t, a, s, mo)}</div></div>`;
 }
@@ -1831,7 +1987,7 @@ function tgCard() {
   if (td) {
     const o = tgBank(td), mo = tgMo(td);
     h += `<div class="tgrid3">${tgRow('ডিপোজিট', 'd', o.dt, o.da, mo)}${tgRow('অ্যাডভান্স', 'a', o.at, o.aa, mo)}${tgRow('প্রফিট (ব্যাংক)', 'p', o.pt, o.pa, mo)}</div>
-     <div class="mut" style="font-size:12px;margin-top:4px">লক্ষ্য পূরণকারী শাখা — ডিপোজিটে <b>${o.nda}/${o.nd}</b> · অ্যাডভান্সে <b>${o.naa}/${o.na}</b> · প্রফিটে সময়ের গতির সঙ্গে তাল মিলিয়েছে <b>${o.npo}/${o.np}</b></div>`;
+     <div class="mut" style="font-size:12px;margin-top:4px">লক্ষ্য পূরণকারী শাখা — ডিপোজিটে <b>${o.nda}/${o.nd}</b> · অ্যাডভান্সে <b>${o.naa}/${o.na}</b> · প্রফিটে সময়ের গতির সঙ্গে তাল মিলিয়েছে <b>${o.npo}/${o.np}</b></div><div class="mut" style="font-size:12px">${BI(`এখানকার "প্রফিট (ব্যাংক)" লক্ষ্যমাত্রা রিপোর্টের সব সারির যোগফল (${fmtD(td)} পর্যন্ত)। শাখাগুলোর লাভ/ক্ষতির কার্ডের পরিধি ও তারিখ আলাদা।`, `"Profit (bank)" here totals every row of the target report (as of ${fmtD(td)}). The branch profit/loss card has a different scope and date.`)}</div>`;
   }
   const bm = md && mixBank(md);
   if (bm && bm.total) h += `<div style="margin-top:12px"><div class="mut" style="font-size:12px;margin-bottom:4px">শাখাগুলোর ডিপোজিট মিক্স (মোট ${crore(bm.total)} কোটি · ${fmtD(md)})</div>${mixRibbon(bm)}${mixLegend(bm)}</div>`;
@@ -2816,6 +2972,19 @@ TR_RX.push(
 
 // আর্কাইভ বছর বদলালে আগের ধাপ ও সাজানো মুছে যায়
 { const _svy = setViewYear; setViewYear = function (y) { NAV = []; SORTS = {}; NAV_MODAL = null; const r = _svy.apply(this, arguments); navBtn(); return r; }; }
+
+/* ---- v4.4: পাশের মেনু ও ড্যাশবোর্ডের নতুন অ্যাকশন ---- */
+const NAV_GROUPS = [['সারসংক্ষেপ', 'OVERVIEW', ['dash', 'hm', 'al', 'tr']], ['শাখা ও বাজেট', 'BRANCHES & BUDGET', ['br', 'ho', 'rv', 'pl']], ['ব্যবস্থাপনা', 'MANAGEMENT', ['im', 'st', 'us', 'ab']]];
+ACT.menu = () => document.body.classList.toggle('menu-open');
+ACT.alSt = p => { UI.tab = 'al'; UI.aSt = p; UI.aDiv = ''; UI.aCat = ''; render(); window.scrollTo(0, 0); };
+['menu', 'alSt'].forEach(a => GUEST_OK.add(a));
+NAV_ACTS.add('alSt');
+// মোবাইলে: বাইরে ক্লিক, মেনুর বোতাম বা Esc চাপলে পাশের মেনু বন্ধ
+document.addEventListener('click', e => { const t = e.target; if (!t.closest || t.closest('#bMenu')) return; if (t.closest('#nav button') || !t.closest('#nav')) document.body.classList.remove('menu-open'); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('menu-open'); });
+TR_RX.unshift([/^ডেটা: জানুয়ারি–(.+) পর্যন্ত$/, 'Data up to: January–$1'], [/ডেটা সুরক্ষিত ক্লাউডে/, 'Data stored in secured cloud']);
+
+TR_RX.unshift([/^হাতে দেওয়া অঙ্ক \(প্রস্তাব ছিল ([\d.]+)\)$/, 'Manual amount (proposal was $1)']);
 
 /* ================= চালু ================= */
 async function boot() {
