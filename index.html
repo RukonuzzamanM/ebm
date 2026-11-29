@@ -299,7 +299,7 @@ const FB_SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]emu=1\b/.test(location.search);
 // ডেভেলপার কী-জেনারেটর এই (GitHub-এ প্রকাশ্য) সংস্করণ থেকে সরানো হয়েছে; নতুন লাইসেন্স কী লোকাল v3.2 থেকে বানান।
 const LIC_BOOT = "eyJhcHAiOiJFQk0iLCJuYW1lIjoiTWQuIFJ1a29udXp6YW1hbiIsImlzcyI6IjIwMjYtMTAtMjciLCJleHAiOiIyMDI3LTEwLTI3In0.a5FIEsUh3TLNTn2XWTYeDtKYTAh838fFmGMo9a6CmWZwDjdJ8xSyV4LsB6pAPs1iLZd8E4WOKIkW5M_pDIHwjA";
-const APP_VER = '4.5.0';
+const APP_VER = '4.5.1';
 const LS = 'ebm_v1', LSL = 'ebm_lic', LSS = 'ebm_seen';
 const MBN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const MEN = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -1182,7 +1182,7 @@ function render() {
   const V = {dash: vDash, hm: vHeat, br: vBranches, ho: vHO, al: vAlerts, tr: vTrend, rv: vRevision, pl: vPL, im: vImport, st: vSettings, ab: () => vAbout() + pwCard(), us: vUsers};
   if (ROLE !== 'admin' && (GUEST_HIDE_TABS.includes(UI.tab) || UI.tab === 'us')) UI.tab = 'dash';
   $('#main').innerHTML = (VIEW ? `<div class="note er" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">📁 আপনি ${VIEW.year} সালের আর্কাইভ দেখছেন। শুধু দেখা, প্রিন্ট ও Excel নামানো যাবে; কিছু বদলানো যাবে না। <button class="b sec" data-a="liveYear">চলতি বছরে (${VIEW.live.year}) ফিরুন</button></div>` : '') + V[UI.tab]();
-  $('#foot').innerHTML = `শাখা ব্যয়-বাজেট ম্যানেজার v${APP_VER} · ডেভেলপার: মোঃ রুকনুজ্জামান · ডেটা সুরক্ষিত ক্লাউডে (Firebase)${EMU ? ' · 🧪 এমুলেটর (পরীক্ষা)' : ''}${ROLE === 'admin' ? (S.lastBackup ? ' · শেষ ব্যাকআপ: ' + S.lastBackup : ' · ⚠ এখনও ব্যাকআপ নেওয়া হয়নি') : ''}`;
+  $('#foot').innerHTML = `শাখা ব্যয়-বাজেট ম্যানেজার v${APP_VER} · ডেভেলপার: মোঃ রুকনুজ্জামান${EMU ? ' · 🧪 এমুলেটর (পরীক্ষা)' : ''}`;
   $('#uchip').textContent = (ME ? ME.email : '') + (ROLE === 'admin' ? ' · admin' : ' · শুধু দেখা');
   document.body.classList.toggle('guest', ROLE !== 'admin');
   document.documentElement.dataset.theme = THEME; document.documentElement.lang = LANG;
